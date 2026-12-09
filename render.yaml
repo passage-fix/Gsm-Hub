@@ -1,7 +1,8 @@
-# Render Blueprint for the GSM Hub backend.
+# Render Blueprint for GSM Hub: the API (web service) and the website (static site).
 # In Render: New + -> Blueprint -> connect the passage-fix/Gsm-Hub repo.
 # Secrets marked sync: false are entered in the Render dashboard, never stored in Git.
 services:
+  # 1. Backend API
   - type: web
     name: gsm-hub-api
     runtime: node
@@ -19,3 +20,20 @@ services:
         generateValue: true
       - key: CLIENT_URL
         sync: false
+
+  # 2. Frontend website
+  - type: web
+    name: gsm-hub-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      # Send /api calls to the API. The browser sees one site, so cookies stay first-party.
+      - type: rewrite
+        source: /api/*
+        destination: https://gsm-hub-api.onrender.com/api/*
+      # Single-page app: any other address returns index.html so refreshes do not 404.
+      - type: rewrite
+        source: /*
+        destination: /index.html
