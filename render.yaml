@@ -21,6 +21,26 @@ services:
       - key: CLIENT_URL
         sync: false
 
+  # 1b. Backend API in Frankfurt, next to the Neon database (eu-central-1)
+  - type: web
+    name: gsm-hub-api-fra
+    runtime: node
+    region: frankfurt
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+
   # 2. Frontend website
   - type: web
     name: gsm-hub-web-v2
