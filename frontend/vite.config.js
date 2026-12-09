@@ -9,7 +9,7 @@ export default defineConfig({
     // In development, /api requests go to the local backend. The browser sees one origin,
     // so cookies behave exactly as they will in production (see the Vercel rewrite).
     proxy: {
-      '/api': 'http://localhost:4000',
+      '/api': process.env.API_URL || 'http://localhost:4010',
     },
   },
   test: {

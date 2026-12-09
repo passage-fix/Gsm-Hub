@@ -45,7 +45,7 @@ export function ImeiRequestForm({ onSubmit, isPending, serverError }) {
       <button
         type="submit"
         disabled={isPending}
-        className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+        className="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50 sm:w-auto"
       >
         {isPending ? 'Submitting…' : 'Submit IMEI request'}
       </button>
@@ -58,7 +58,7 @@ export default function ImeiService() {
   const list = useImeiRequests();
 
   return (
-    <section className="grid gap-8 lg:grid-cols-2">
+    <section className="grid gap-8 md:grid-cols-2 md:gap-6">
       <div>
         <h1 className="text-2xl font-bold">IMEI service</h1>
         <p className="mt-1 text-sm text-slate-600">Submit an IMEI and follow the status of your requests.</p>

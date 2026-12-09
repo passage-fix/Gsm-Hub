@@ -15,7 +15,7 @@ export default function Services() {
         {data && data.length === 0 && <StateMessage>No services are available right now.</StateMessage>}
 
         {data && data.length > 0 && (
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {data.map((s) => (
               <li key={s.id} className="rounded-lg border border-slate-200 bg-white p-5">
                 <div className="flex items-start justify-between gap-4">

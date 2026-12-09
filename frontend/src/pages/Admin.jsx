@@ -102,7 +102,7 @@ function AddInventoryPanel() {
         <button
           type="submit"
           disabled={create.isPending}
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50 sm:w-auto"
         >
           {create.isPending ? 'Saving…' : 'Add item'}
         </button>
@@ -115,7 +115,7 @@ export default function Admin() {
   return (
     <section className="flex flex-col gap-10">
       <h1 className="text-2xl font-bold">Admin</h1>
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid gap-10 xl:grid-cols-2">
         <ImeiRequestsPanel />
         <AddInventoryPanel />
       </div>

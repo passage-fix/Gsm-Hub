@@ -40,7 +40,7 @@ export default function Register() {
         <button
           type="submit"
           disabled={registerUser.isPending}
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50 sm:w-auto"
         >
           {registerUser.isPending ? 'Creating account…' : 'Register'}
         </button>
