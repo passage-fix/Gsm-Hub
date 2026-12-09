@@ -4,7 +4,7 @@
 services:
   # 1. Backend API
   - type: web
-    name: gsm-hub-api
+    name: gsm-hub-api-v2
     runtime: node
     rootDir: backend
     plan: free
@@ -23,7 +23,7 @@ services:
 
   # 2. Frontend website
   - type: web
-    name: gsm-hub-web
+    name: gsm-hub-web-v2
     runtime: static
     rootDir: frontend
     buildCommand: npm ci && npm run build
@@ -32,7 +32,7 @@ services:
       # Send /api calls to the API. The browser sees one site, so cookies stay first-party.
       - type: rewrite
         source: /api/*
-        destination: https://gsm-hub-api.onrender.com/api/*
+        destination: https://gsm-hub-api-v2.onrender.com/api/*
       # Single-page app: any other address returns index.html so refreshes do not 404.
       - type: rewrite
         source: /*
