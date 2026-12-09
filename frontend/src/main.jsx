@@ -8,7 +8,8 @@ import './index.css';
 // The QueryClient caches server data (TanStack Query owns server state, not React state).
 const queryClient = new QueryClient({
   defaultOptions: {
-    queries: { retry: 1, refetchOnWindowFocus: false },
+    // Keep data fresh for one minute, so moving between pages does not refetch it every time.
+    queries: { retry: 1, refetchOnWindowFocus: false, staleTime: 60 * 1000 },
   },
 });
 

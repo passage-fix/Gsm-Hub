@@ -1,42 +1,49 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import RequireAuth from './components/RequireAuth.jsx';
 import Home from './pages/Home.jsx';
-import Services from './pages/Services.jsx';
-import Inventory from './pages/Inventory.jsx';
-import ImeiService from './pages/ImeiService.jsx';
-import Login from './pages/Login.jsx';
-import Register from './pages/Register.jsx';
-import Admin from './pages/Admin.jsx';
-import NotFound from './pages/NotFound.jsx';
+import StateMessage from './components/StateMessage.jsx';
+
+// Pages other than the home page are loaded only when someone visits them,
+// so the first download is smaller and the home page appears sooner.
+const Services = lazy(() => import('./pages/Services.jsx'));
+const Inventory = lazy(() => import('./pages/Inventory.jsx'));
+const ImeiService = lazy(() => import('./pages/ImeiService.jsx'));
+const Login = lazy(() => import('./pages/Login.jsx'));
+const Register = lazy(() => import('./pages/Register.jsx'));
+const Admin = lazy(() => import('./pages/Admin.jsx'));
+const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 export default function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="services" element={<Services />} />
-        <Route path="inventory" element={<Inventory />} />
-        <Route path="login" element={<Login />} />
-        <Route path="register" element={<Register />} />
-        <Route
-          path="imei"
-          element={
-            <RequireAuth>
-              <ImeiService />
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="admin"
-          element={
-            <RequireAuth role="admin">
-              <Admin />
-            </RequireAuth>
-          }
-        />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <Suspense fallback={<StateMessage>Loading…</StateMessage>}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="services" element={<Services />} />
+          <Route path="inventory" element={<Inventory />} />
+          <Route path="login" element={<Login />} />
+          <Route path="register" element={<Register />} />
+          <Route
+            path="imei"
+            element={
+              <RequireAuth>
+                <ImeiService />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="admin"
+            element={
+              <RequireAuth role="admin">
+                <Admin />
+              </RequireAuth>
+            }
+          />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </Suspense>
   );
 }
