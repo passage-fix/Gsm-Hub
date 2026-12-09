@@ -40,7 +40,7 @@ export default function Inventory() {
             {/* Tablets and desktops: a normal table */}
             <div className="hidden overflow-hidden rounded-lg border border-slate-200 bg-white md:block">
               <table className="min-w-full text-left text-sm">
-                <thead className="bg-slate-100 text-slate-700">
+                <thead className="bg-cyan-50 text-slate-700">
                   <tr>
                     <th scope="col" className="px-4 py-3 font-medium">Item</th>
                     <th scope="col" className="px-4 py-3 font-medium">Category</th>

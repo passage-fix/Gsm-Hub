@@ -16,7 +16,7 @@ export default function Home() {
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((c) => (
-          <Link key={c.to} to={c.to} className="rounded-lg border border-slate-200 bg-white p-5 hover:border-slate-400">
+          <Link key={c.to} to={c.to} className="rounded-lg border border-slate-200 bg-white p-5 hover:border-teal-500">
             <h2 className="font-semibold">{c.title}</h2>
             <p className="mt-1 text-sm text-slate-600">{c.text}</p>
           </Link>

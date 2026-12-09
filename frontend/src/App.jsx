@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import RequireAuth from './components/RequireAuth.jsx';
 import Home from './pages/Home.jsx';
@@ -10,8 +10,7 @@ import StateMessage from './components/StateMessage.jsx';
 const Services = lazy(() => import('./pages/Services.jsx'));
 const Inventory = lazy(() => import('./pages/Inventory.jsx'));
 const ImeiService = lazy(() => import('./pages/ImeiService.jsx'));
-const Login = lazy(() => import('./pages/Login.jsx'));
-const Register = lazy(() => import('./pages/Register.jsx'));
+const Account = lazy(() => import('./pages/Account.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
@@ -23,8 +22,9 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="services" element={<Services />} />
           <Route path="inventory" element={<Inventory />} />
-          <Route path="login" element={<Login />} />
-          <Route path="register" element={<Register />} />
+          <Route path="account" element={<Account />} />
+          <Route path="login" element={<Navigate to="/account" replace />} />
+          <Route path="register" element={<Navigate to="/account?mode=register" replace />} />
           <Route
             path="imei"
             element={
