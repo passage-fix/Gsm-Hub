@@ -57,7 +57,7 @@ services:
       # Send /api calls to the API. The browser sees one site, so cookies stay first-party.
       - type: rewrite
         source: /api/*
-        destination: https://gsm-hub-api-v2-qcat.onrender.com/api/*
+        destination: https://gsm-hub-api-fra.onrender.com/api/*
       # Single-page app: any other address returns index.html so refreshes do not 404.
       - type: rewrite
         source: /*
