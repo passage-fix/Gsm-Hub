@@ -12,6 +12,8 @@ const Inventory = lazy(() => import('./pages/Inventory.jsx'));
 const ImeiService = lazy(() => import('./pages/ImeiService.jsx'));
 const Account = lazy(() => import('./pages/Account.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
+const Wallet = lazy(() => import('./pages/Wallet.jsx'));
+const Orders = lazy(() => import('./pages/Orders.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 export default function App() {
@@ -23,6 +25,22 @@ export default function App() {
           <Route path="services" element={<Services />} />
           <Route path="inventory" element={<Inventory />} />
           <Route path="account" element={<Account />} />
+          <Route
+            path="wallet"
+            element={
+              <RequireAuth>
+                <Wallet />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="orders"
+            element={
+              <RequireAuth>
+                <Orders />
+              </RequireAuth>
+            }
+          />
           <Route path="login" element={<Navigate to="/account" replace />} />
           <Route path="register" element={<Navigate to="/account?mode=register" replace />} />
           <Route

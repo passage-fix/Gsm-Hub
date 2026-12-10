@@ -50,6 +50,8 @@ export default function Layout() {
               <NavLink to="/services" onClick={closeMenu} className={linkClass}>Services</NavLink>
               <NavLink to="/inventory" onClick={closeMenu} className={linkClass}>Digital inventory</NavLink>
               <NavLink to="/imei" onClick={closeMenu} className={linkClass}>IMEI service</NavLink>
+              {user && <NavLink to="/wallet" onClick={closeMenu} className={linkClass}>Wallet</NavLink>}
+              {user && <NavLink to="/orders" onClick={closeMenu} className={linkClass}>My orders</NavLink>}
               {user?.role === 'admin' && <NavLink to="/admin" onClick={closeMenu} className={linkClass}>Admin</NavLink>}
             </div>
 

@@ -29,3 +29,19 @@ export const inventoryForm = z.object({
   price: z.coerce.number().min(0, 'Price cannot be negative'),
   stock: z.coerce.number().int('Stock must be a whole number').min(0, 'Stock cannot be negative'),
 });
+
+export const topupForm = z.object({
+  amount: z.coerce.number().min(5, 'Minimum top-up is 5.00').max(50000, 'Maximum top-up is 50,000.00'),
+  reference: z.string().trim().max(100).optional(),
+});
+
+export const buyServiceForm = z.object({
+  imei: z
+    .string()
+    .trim()
+    .regex(/^\d{15}$/, 'IMEI must be exactly 15 digits')
+    .refine(isValidImei, 'IMEI check digit is invalid. Check the number and try again.'),
+  owner_confirmed: z.literal(true, {
+    message: 'Confirm the device is yours or authorised for unlock',
+  }),
+});

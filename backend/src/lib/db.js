@@ -14,3 +14,20 @@ export const pool = new pg.Pool({
 pool.on('error', (err) => {
   console.error('Unexpected database pool error:', err.message);
 });
+
+// Runs several queries as one unit. If any query fails, everything is rolled back.
+// Used for money movements, so a wallet debit and its order are either both saved or neither.
+export async function withTransaction(work) {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const result = await work(client);
+    await client.query('COMMIT');
+    return result;
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}

@@ -45,15 +45,15 @@ export async function listInventory() {
 
 export async function createInventoryItem(data) {
   const { rows } = await pool.query(
-    `INSERT INTO inventory_items (title, category, price_cents, stock)
-     VALUES ($1, $2, $3, $4)
+    `INSERT INTO inventory_items (title, category, price_cents, stock, download_url)
+     VALUES ($1, $2, $3, $4, $5)
      RETURNING id, title, category, price_cents, stock`,
-    [data.title, data.category, data.price_cents, data.stock],
+    [data.title, data.category, data.price_cents, data.stock, data.download_url ?? null],
   );
   return rows[0];
 }
 
-const INVENTORY_FIELDS = ['title', 'category', 'price_cents', 'stock'];
+const INVENTORY_FIELDS = ['title', 'category', 'price_cents', 'stock', 'download_url'];
 
 export async function updateInventoryItem(id, patch) {
   const { sets, values } = buildUpdateSet(patch, INVENTORY_FIELDS);

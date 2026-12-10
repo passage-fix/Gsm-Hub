@@ -7,6 +7,7 @@ import cookieParser from 'cookie-parser';
 import { config } from './config.js';
 import authRoutes from './routes/auth.js';
 import catalogRoutes from './routes/catalog.js';
+import commerceRoutes from './routes/commerce.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 export function createApp() {
@@ -26,6 +27,7 @@ export function createApp() {
   app.get('/api/health', (_req, res) => res.json({ data: { status: 'ok' } }));
   app.use('/api/auth', authRoutes);
   app.use('/api', catalogRoutes);
+  app.use('/api', commerceRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

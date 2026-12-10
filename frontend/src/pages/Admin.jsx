@@ -9,6 +9,7 @@ import {
 } from '../hooks/useCatalog.js';
 import FormField from '../components/FormField.jsx';
 import StateMessage from '../components/StateMessage.jsx';
+import { TopupsPanel, OrdersPanel } from '../components/AdminCommerce.jsx';
 
 const STATUSES = ['pending', 'in_progress', 'completed', 'rejected'];
 
@@ -118,6 +119,10 @@ export default function Admin() {
       <div className="grid gap-10 xl:grid-cols-2">
         <ImeiRequestsPanel />
         <AddInventoryPanel />
+      </div>
+      <div className="grid gap-10 xl:grid-cols-2">
+        <TopupsPanel />
+        <OrdersPanel />
       </div>
     </section>
   );
